@@ -1,0 +1,6 @@
+lipatan,batch_uji,n_uji,macro_f1_utama,balanced_acc_utama,accuracy_utama,macro_f1_garis_dasar,balanced_acc_garis_dasar,accuracy_garis_dasar
+1,day-1-morning,19,0.669048,0.700000,0.684211,0.833333,0.850000,0.894737
+2,day-2-morning,10,1.000000,1.000000,1.000000,0.851852,0.888889,0.900000
+3,day-2-afternoon,10,0.851852,0.888889,0.900000,0.703704,0.777778,0.800000
+4,day-3-morning,11,0.560606,0.636364,0.636364,0.469697,0.545455,0.545455
+5,day-4-afternoon,8,0.666667,0.666667,0.750000,0.666667,0.666667,0.625000

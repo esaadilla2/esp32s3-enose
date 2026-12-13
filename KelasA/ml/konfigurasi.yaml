@@ -1,0 +1,59 @@
+# Konfigurasi Rantai Pelatihan & Evaluasi Kelas 5A (Tugas P1 - Dataset D1)
+# Seluruh parameter ditempatkan di sini agar dapat dijalankan ulang secara deterministik.
+
+seed: 20262027
+
+dataset:
+  nama: "D1"
+  nama_resmi: "Gas Sensor Array Under Flow Modulation"
+  doi: "10.24432/C5BG7G"
+  berkas_fitur: "data/raw/D1/features.csv"
+  berkas_checksum: "data/checksums.sha256"
+  berkas_manifes: "hasil/manifes_uji.json"
+  kolom_target: "lab"
+  kolom_kelompok: "batch"
+  kolom_non_fitur:
+    - "exp"
+    - "batch"
+    - "ace_conc"
+    - "eth_conc"
+    - "gas"
+    - "lab"
+    - "col"
+
+# Anggaran memori dan latensi untuk ESP32-S3 (ditetapkan sebelum pelatihan selesai).
+# ESP32-S3 memiliki SRAM internal 512 KiB dan flash eksternal >= 4 MiB;
+# anggaran ini dibatasi ketat agar model mudah masuk flash + stack tanpa heap.
+anggaran_perangkat:
+  target_mcu: "ESP32-S3"
+  maks_bobot_byte: 32768      # 32 KiB untuk bobot terkuantisasi int8 + skala/bias
+  maks_penyangga_byte: 4096   # 4 KiB penyangga kerja inferensi
+  maks_latensi_ms: 10.0       # batas waktu inferensi p95 di papan (ms)
+
+pra_pemrosesan:
+  skaler: "standard"          # mean & std dihitung HANYA pada lipatan latih
+
+pemodelan:
+  garis_dasar:
+    jenis: "logistic_regression"
+    C: 1.0
+    max_iter: 3000
+    class_weight: null
+
+  kandidat_utama:
+    jenis: "logistic_regression"
+    # Penyetelan dilakukan di lingkar dalam Nested GroupKFold (4 lipatan latih)
+    grid_top_k: [32, 64, 128, 432]
+    grid_C: [0.05, 0.25, 1.0, 5.0]
+    grid_class_weight: [null, "balanced"]
+    max_iter: 3000
+
+keluaran:
+  direktori: "hasil"
+  model_pkl: "hasil/model_P1.pkl"
+  metrik_garis_dasar: "hasil/metrik_P1_garis_dasar.json"
+  metrik_utama: "hasil/metrik_P1_utama.json"
+  skor_per_lipatan: "hasil/skor_per_lipatan.csv"
+  matriks_kerancuan: "hasil/matriks_kerancuan.csv"
+  lingkungan: "hasil/lingkungan.txt"
+

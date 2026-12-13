@@ -1,0 +1,289 @@
+{
+  "tugas": "P1",
+  "dataset": "D1",
+  "model": "utama_nested_cv_logistic_regression",
+  "seed": 20262027,
+  "sumber_fitur_sha256": "2bb992aded17f698e84dc34c86dfdb17e7bdbae64ae7ef60d8c3eb47e494f7a7",
+  "manifes_sha256": "f154442c657e89e7b2d2a78125bfd01cd62914b6ac0a6af06e67b989a8a3660d",
+  "model_pkl": "hasil/model_P1.pkl",
+  "model_pkl_sha256": "d0f9e54d1cbe98fe85f0b7b119bbc9ca7c7a72b4462178932a3386018b28bd63",
+  "anggaran_perangkat": {
+    "target_mcu": "ESP32-S3",
+    "maks_bobot_byte": 32768,
+    "maks_penyangga_byte": 4096,
+    "maks_latensi_ms": 10.0
+  },
+  "hiperparameter_final": {
+    "top_k": 32,
+    "C": 0.25,
+    "class_weight": "balanced",
+    "estimasi_memori": {
+      "bobot_byte": 756,
+      "penyangga_byte": 224
+    }
+  },
+  "ringkasan_sebaran": {
+    "macro_f1_mean": 0.7496344396344397,
+    "macro_f1_std": 0.15635915595781802,
+    "macro_f1_min": 0.5606060606060606,
+    "macro_f1_max": 1.0,
+    "balanced_accuracy_mean": 0.7783838383838383,
+    "balanced_accuracy_std": 0.14150588654521137,
+    "accuracy_mean": 0.7941148325358851,
+    "accuracy_std": 0.13602270820697207
+  },
+  "per_lipatan": [
+    {
+      "n_uji": 19,
+      "macro_f1_present": 0.6690476190476191,
+      "balanced_accuracy_present": 0.7,
+      "accuracy": 0.6842105263157895,
+      "kelas_hadir": [
+        "air",
+        "ace-0.1",
+        "ace-0.1-eth-0.1",
+        "ace-0.1-eth-0.3",
+        "ace-0.3",
+        "ace-0.3-eth-0.1",
+        "ace-1",
+        "eth-0.1",
+        "eth-0.3",
+        "eth-1"
+      ],
+      "kelas_absen": [
+        "ace-0.1-eth-1",
+        "ace-1-eth-0.1"
+      ],
+      "lipatan": 1,
+      "batch_uji": "day-1-morning",
+      "hiperparameter_terpilih": {
+        "top_k": 32,
+        "C": 0.25,
+        "class_weight": "balanced",
+        "memori": {
+          "bobot_byte": 756,
+          "penyangga_byte": 224
+        }
+      }
+    },
+    {
+      "n_uji": 10,
+      "macro_f1_present": 1.0,
+      "balanced_accuracy_present": 1.0,
+      "accuracy": 1.0,
+      "kelas_hadir": [
+        "air",
+        "ace-0.1",
+        "ace-0.1-eth-0.1",
+        "ace-0.1-eth-0.3",
+        "ace-0.3-eth-0.1",
+        "ace-1",
+        "eth-0.1",
+        "eth-0.3",
+        "eth-1"
+      ],
+      "kelas_absen": [
+        "ace-0.1-eth-1",
+        "ace-0.3",
+        "ace-1-eth-0.1"
+      ],
+      "lipatan": 2,
+      "batch_uji": "day-2-morning",
+      "hiperparameter_terpilih": {
+        "top_k": 128,
+        "C": 5.0,
+        "class_weight": "balanced",
+        "memori": {
+          "bobot_byte": 2868,
+          "penyangga_byte": 608
+        }
+      }
+    },
+    {
+      "n_uji": 10,
+      "macro_f1_present": 0.8518518518518519,
+      "balanced_accuracy_present": 0.8888888888888888,
+      "accuracy": 0.9,
+      "kelas_hadir": [
+        "air",
+        "ace-0.1",
+        "ace-0.1-eth-0.1",
+        "ace-0.1-eth-0.3",
+        "ace-0.1-eth-1",
+        "ace-0.3",
+        "ace-0.3-eth-0.1",
+        "eth-0.1",
+        "eth-1"
+      ],
+      "kelas_absen": [
+        "ace-1",
+        "ace-1-eth-0.1",
+        "eth-0.3"
+      ],
+      "lipatan": 3,
+      "batch_uji": "day-2-afternoon",
+      "hiperparameter_terpilih": {
+        "top_k": 32,
+        "C": 1.0,
+        "class_weight": "balanced",
+        "memori": {
+          "bobot_byte": 756,
+          "penyangga_byte": 224
+        }
+      }
+    },
+    {
+      "n_uji": 11,
+      "macro_f1_present": 0.5606060606060606,
+      "balanced_accuracy_present": 0.6363636363636364,
+      "accuracy": 0.6363636363636364,
+      "kelas_hadir": [
+        "air",
+        "ace-0.1",
+        "ace-0.1-eth-0.1",
+        "ace-0.1-eth-0.3",
+        "ace-0.3",
+        "ace-0.3-eth-0.1",
+        "ace-1",
+        "ace-1-eth-0.1",
+        "eth-0.1",
+        "eth-0.3",
+        "eth-1"
+      ],
+      "kelas_absen": [
+        "ace-0.1-eth-1"
+      ],
+      "lipatan": 4,
+      "batch_uji": "day-3-morning",
+      "hiperparameter_terpilih": {
+        "top_k": 432,
+        "C": 0.05,
+        "class_weight": "balanced",
+        "memori": {
+          "bobot_byte": 8692,
+          "penyangga_byte": 1824
+        }
+      }
+    },
+    {
+      "n_uji": 8,
+      "macro_f1_present": 0.6666666666666666,
+      "balanced_accuracy_present": 0.6666666666666666,
+      "accuracy": 0.75,
+      "kelas_hadir": [
+        "ace-0.1",
+        "ace-0.1-eth-0.3",
+        "ace-0.1-eth-1",
+        "ace-0.3",
+        "ace-1-eth-0.1",
+        "eth-0.1"
+      ],
+      "kelas_absen": [
+        "air",
+        "ace-0.1-eth-0.1",
+        "ace-0.3-eth-0.1",
+        "ace-1",
+        "eth-0.3",
+        "eth-1"
+      ],
+      "lipatan": 5,
+      "batch_uji": "day-4-afternoon",
+      "hiperparameter_terpilih": {
+        "top_k": 64,
+        "C": 1.0,
+        "class_weight": "balanced",
+        "memori": {
+          "bobot_byte": 1460,
+          "penyangga_byte": 352
+        }
+      }
+    }
+  ],
+  "per_kelas_gabungan_oof": [
+    {
+      "kelas": "air",
+      "jumlah_sampel": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353
+    },
+    {
+      "kelas": "ace-0.1",
+      "jumlah_sampel": 6,
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1": 0.5714285714285714
+    },
+    {
+      "kelas": "ace-0.1-eth-0.1",
+      "jumlah_sampel": 4,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    },
+    {
+      "kelas": "ace-0.1-eth-0.3",
+      "jumlah_sampel": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "kelas": "ace-0.1-eth-1",
+      "jumlah_sampel": 3,
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1": 0.5714285714285714
+    },
+    {
+      "kelas": "ace-0.3",
+      "jumlah_sampel": 6,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4
+    },
+    {
+      "kelas": "ace-0.3-eth-0.1",
+      "jumlah_sampel": 5,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8
+    },
+    {
+      "kelas": "ace-1",
+      "jumlah_sampel": 3,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    {
+      "kelas": "ace-1-eth-0.1",
+      "jumlah_sampel": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571
+    },
+    {
+      "kelas": "eth-0.1",
+      "jumlah_sampel": 6,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091
+    },
+    {
+      "kelas": "eth-0.3",
+      "jumlah_sampel": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "kelas": "eth-1",
+      "jumlah_sampel": 5,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666666
+    }
+  ],
+  "catatan_metodologi": "Macro-F1 dan balanced accuracy per lipatan dihitung hanya atas kelas yang hadir pada sisi uji lipatan tersebut. Matriks kerancuan dan metrik per kelas gabungan dihitung atas 58 prediksi out-of-fold."
+}
