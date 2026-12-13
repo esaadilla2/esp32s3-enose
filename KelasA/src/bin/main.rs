@@ -270,7 +270,7 @@ async fn main(spawner: Spawner) {
     // 8. EMBASSY-NET STACK (3 slot: DHCP + DNS + TCP)
     let net_config = NetConfig::dhcpv4(Default::default());
 
-    static RESOURCES: StaticCell<StackResources<3>> = StaticCell::new();
+    static RESOURCES: StaticCell<StackResources<4>> = StaticCell::new();
 
     let (stack, runner) = embassy_net::new(
         interfaces.station,
@@ -393,6 +393,12 @@ async fn main(spawner: Spawner) {
 
     println!("IP address: {}", ip_config.address.address());
     println!("DHCP OK");
+
+    // Jam asli dari internet, dipakai nanti untuk SAS token Azure.
+    match esp32s3_test::sntp::waktu_unix(stack).await {
+        Some(t) => println!("SNTP OK, waktu Unix: {}", t),
+        None => println!("SNTP GAGAL"),
+    }
 
     // 13. MQTT TASK + 14. ACQUISITION TASK
     spawner.spawn(
