@@ -79,7 +79,11 @@ use alloc::string::ToString;
 // KONFIGURASI
 // ============================================================================
 
-use esp32s3_test::config::{TB_ACCESS_TOKEN, WIFI_NETWORKS};
+use esp32s3_test::config::{
+    AZURE_DEVICE_ID, AZURE_DEVICE_KEY, AZURE_IOT_HOST, AZURE_SAS_TOKEN_TTL_SECS,
+    BASE_EPOCH_TIMESTAMP, TB_ACCESS_TOKEN, WIFI_NETWORKS,
+};
+use esp32s3_test::azure::{run_auth_self_test, SasTokenManager};
 
 // ThingsBoard Cloud. Hostname di-resolve via DNS setiap kali (re)connect.
 const TB_HOST: &str = "mqtt.thingsboard.cloud";
@@ -214,6 +218,37 @@ async fn main(spawner: Spawner) {
         println!("NVS: kredensial Wi-Fi tidak ditemukan. Menggunakan fallback.");
     }
 }
+
+    // ========================================================================
+    // TAHAP 1: VERIFIKASI AZURE IOT HUB AUTH & SAS TOKEN
+    // ========================================================================
+    run_auth_self_test();
+
+    println!("Azure Hub Host : {}", AZURE_IOT_HOST);
+    println!("Azure Device ID: {}", AZURE_DEVICE_ID);
+    println!("Base Epoch Ref : {}", BASE_EPOCH_TIMESTAMP);
+    println!("Token TTL Secs : {}", AZURE_SAS_TOKEN_TTL_SECS);
+
+    match SasTokenManager::new(
+        AZURE_IOT_HOST,
+        AZURE_DEVICE_ID,
+        AZURE_DEVICE_KEY,
+        BASE_EPOCH_TIMESTAMP,
+        AZURE_SAS_TOKEN_TTL_SECS,
+    ) {
+        Ok(token_mgr) => {
+            println!(
+                "SAS Token status: GENERATED_OK (expires at epoch: {})",
+                token_mgr.expiry_epoch_s()
+            );
+            println!("Azure Username  : {}", token_mgr.username());
+            // Catatan Keamanan: Kredensial rahasia (device key / token lengkap)
+            // TIDAK dicetak ke serial log.
+        }
+        Err(e) => {
+            println!("Gagal menghasilkan SAS Token awal: {:?}", e);
+        }
+    }
 
     // 3. TIMER GROUP + 4. SOFTWARE INTERRUPT CONTROL
     let timg0 = TimerGroup::new(peripherals.TIMG0);

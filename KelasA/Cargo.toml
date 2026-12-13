@@ -8,10 +8,6 @@ version      = "0.1.0"
 name = "esp32s3-test"
 path = "./src/bin/main.rs"
 
-[[bin]]
-name = "test_suite"
-path = "./src/bin/test_suite.rs"
-
 [dependencies]
 esp-hal = { version = "~1.1.0", features = ["esp32s3", "unstable"] }
 
@@ -71,6 +67,8 @@ embassy-sync = "0.8"
 # karena kode kita tidak memanggil API embedded-io-async secara langsung).
 # TIDAK memakai allocator, sehingga tidak berisiko konflik dengan allocator-api2.
 embassy-mqtt-lite = "0.3"
+
+noxtls = { version = "0.2.20", default-features = false, features = ["alloc", "adapter-embedded-io-async"] }
 
 [profile.dev]
 opt-level = "s"

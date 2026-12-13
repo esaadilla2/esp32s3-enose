@@ -1,7 +1,13 @@
 # will have compiled files and executables
 debug/
 target/
-/src/config.rs/
+data/raw
+src/config.rs
+partitions.bin
+backup_pre_ota/
+.venv/
+__pycache__/
+*.pyc
 
 # Editor configuration
 .vscode/
