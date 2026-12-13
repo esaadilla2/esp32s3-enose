@@ -1,0 +1,16 @@
+{
+  "python_f32_macro_f1_mean": 0.7866041366041366,
+  "python_f32_macro_f1_std": 0.13181488515534398,
+  "simulasi_int8_macro_f1_mean": 0.7932708032708032,
+  "simulasi_int8_macro_f1_std": 0.12643386212643906,
+  "python_f32_bal_acc_mean": 0.8107070707070708,
+  "simulasi_int8_bal_acc_mean": 0.8207070707070707,
+  "python_f32_acc_mean": 0.8286602870813397,
+  "simulasi_int8_acc_mean": 0.8391866028708135,
+  "selisih_prob_maks_f32_vs_int8_cv": 0.009392142295837402,
+  "ketidaksepakatan_label_f32_vs_int8_cv": 1,
+  "model_pkl_sha256": "d0f9e54d1cbe98fe85f0b7b119bbc9ca7c7a72b4462178932a3386018b28bd63",
+  "d1_model_rs_sha256": "a993a766d118046d4901c70139cd9d3e2d7d556f8ed11f5990bfa3dcf327f3d7",
+  "bobot_byte": 756,
+  "penyangga_byte": 224
+}

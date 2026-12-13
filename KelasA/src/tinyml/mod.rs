@@ -17,6 +17,9 @@
 //! PENTING: hasil inference pada data dummy atau model `SyntheticFixture`
 //! hanya menguji integrasi teknis, BUKAN akurasi klasifikasi aroma.
 
+pub mod d1_inferensi;
+pub mod d1_model;
+pub mod d1_vektor_acuan;
 pub mod features;
 pub mod inference;
 pub mod mathx;
