@@ -1,17 +1,18 @@
 mod api;
-mod database;
-mod pdf;
-mod azure_mqtt;
+mod checkpoint;
 mod cosmos;
+mod iot_hub_consumer;
+mod pdf;
+
 
 use axum::{
-    http::Method,
+    Router,
+    extract::DefaultBodyLimit,
+    http::{HeaderValue, Method, header},
     routing::{get, post},
-    Router
 };
-use std::sync::{Arc, Mutex};
-use tower_http::cors::{Any, CorsLayer};
 use rustls::crypto::ring;
+use tower_http::cors::{AllowOrigin, CorsLayer};
 
 #[tokio::main]
 async fn main() {
@@ -20,105 +21,105 @@ async fn main() {
         .expect("Gagal memasang Rustls CryptoProvider");
 
     dotenvy::dotenv().ok();
-    let azure_host =
-    std::env::var("AZURE_IOT_HOST")
-        .expect("AZURE_IOT_HOST belum diatur");
 
-    let azure_device_id =
-        std::env::var("AZURE_DEVICE_ID")
-            .expect("AZURE_DEVICE_ID belum diatur");
-
-    let azure_device_key =
-        std::env::var("AZURE_DEVICE_KEY")
-            .expect("AZURE_DEVICE_KEY belum diatur");
-
-    let (_azure_client, mut azure_connection) =
-    azure_mqtt::connect_azure_mqtt(
-        &azure_host,
-        &azure_device_id,
-        &azure_device_key,
-    );
-
-    std::thread::spawn(move || {
-        for notification in azure_connection.iter() {
-            match notification {
-                Ok(event) => {
-                    println!("Azure MQTT: {:?}", event);
-                }
-                Err(error) => {
-                    println!("Azure MQTT error: {:?}", error);
-                }
-            }
+    // 2. Azure IoT Hub Consumer
+    tokio::spawn(async {
+        if let Err(error) = iot_hub_consumer::run_consumer().await {
+            eprintln!("Azure IoT Hub Consumer gagal: {}", error);
         }
     });
-        azure_mqtt::publish_test(
-        &_azure_client,
-        &azure_device_id,
-    ).expect("Gagal publish ke Azure");
 
-    println!("Azure MQTT client berhasil dibuat!");
+    // 3. CORS
+    // Atur DASHBOARD_ORIGIN saat deployment, misalnya:
+    // https://dashboard-kamu.example.com
+    let origins: Vec<HeaderValue> = match std::env::var("DASHBOARD_ORIGIN") {
+        Ok(value) => value
+            .split(',')
+            .filter_map(|origin| {
+                let origin = origin.trim();
 
-    let cosmos_endpoint =
-    std::env::var("COSMOS_ENDPOINT")
-        .expect("COSMOS_ENDPOINT belum diatur");
+                if origin.is_empty() {
+                    return None;
+                }
 
-    let cosmos_database =
-        std::env::var("COSMOS_DATABASE")
-            .expect("COSMOS_DATABASE belum diatur");
+                match origin.parse::<HeaderValue>() {
+                    Ok(value) => Some(value),
+                    Err(error) => {
+                        eprintln!("Origin CORS tidak valid: {} ({})", origin, error);
+                        None
+                    }
+                }
+            })
+            .collect(),
 
-    let cosmos_container =
-        std::env::var("COSMOS_CONTAINER")
-            .expect("COSMOS_CONTAINER belum diatur");
+        Err(_) if cfg!(debug_assertions) => vec![
+            "http://localhost:5173".parse().unwrap(),
+            "http://localhost:5174".parse().unwrap(),
+        ],
 
-    println!("================================");
-    println!("Cosmos DB config terbaca");
-    println!("Endpoint : {}", cosmos_endpoint);
-    println!("Database : {}", cosmos_database);
-    println!("Container: {}", cosmos_container);
-    println!("================================");
+        Err(_) => {
+            panic!("DASHBOARD_ORIGIN wajib diatur untuk deployment production");
+        }
+    };
 
-    cosmos::save_report(
-        "ESP32-001",
-        "2026-09-28T22:00:00+07:00",
-        "AMAN",
-        0.95,
-    )
-    .await
-    .expect("Gagal menyimpan report ke Cosmos DB");
+    if origins.is_empty() {
+        panic!("DASHBOARD_ORIGIN tidak berisi origin yang valid");
+    }
 
-    // DATABASE
-    let db = database::init_database()
-        .expect("Gagal membuka database");
-
-    let db = Arc::new(Mutex::new(db));
-
-    // API SERVER
     let cors = CorsLayer::new()
-        .allow_origin(Any)
-        .allow_methods([
-            Method::GET,
-            Method::POST,
-            ]);
+        .allow_origin(AllowOrigin::list(origins))
+        .allow_methods([Method::GET, Method::POST, Method::OPTIONS])
+        .allow_headers([
+            header::CONTENT_TYPE,
+            header::HeaderName::from_static("x-upload-token"),
+        ]);
 
+    // 4. API Routes
     let app = Router::new()
         .route("/reports", get(api::get_reports))
         .route("/stats", get(api::get_stats))
         .route("/reports/pdf", get(api::generate_pdf))
-        .route("/ota/upload", post(api::upload_firmware))
+        .route("/firmware/upload", post(api::upload_firmware))
+        .route("/ota/firmware/{device_id}/{version}", get(api::download_firmware),)
+        .route("/ota/check/{device_id}/{version}", get(api::check_firmware))
+        .route("/devices/{device_id}/firmware-version", get(api::get_device_firmware_version),)
+       .route("/devices/{device_id}/sensors/latest",get(api::get_sensor_reading),)
+       .route("/devices/{device_id}/sensors/history",get(api::get_sensor_history),);
+    
+
+
+    // Route simulasi hanya tersedia saat development.
+    let app = if cfg!(debug_assertions) {
+        app.route(
+            "/dev/simulate-firmware-status",
+            post(api::simulate_device_firmware_status),
+        )
+        .route(
+            "/dev/simulate-sensor-reading",
+            post(api::simulate_sensor_reading),
+        )
+    } else {
+        app
+    };
+
+
+    let app = app
         .layer(cors)
-        .with_state(db.clone());
+        .layer(DefaultBodyLimit::max(6 * 1024 * 1024));
+    // 5. Port hosting
+    let port: u16 = std::env::var("PORT")
+        .unwrap_or_else(|_| "3000".to_string())
+        .parse()
+        .expect("PORT harus berupa angka port yang valid");
 
-    let listener = tokio::net::TcpListener::bind(
-        "127.0.0.1:3000"
-    )
-    .await
-    .expect("Gagal menjalankan server");
+    let address = format!("0.0.0.0:{}", port);
 
-    println!("API berjalan di http://127.0.0.1:3000");
-    println!("Endpoint: GET /reports");
-
-    // JALANKAN API
-    axum::serve(listener, app)
+    let listener = tokio::net::TcpListener::bind(&address)
         .await
-        .expect("Server berhenti");
+        .unwrap_or_else(|error| panic!("Gagal menjalankan server di {}: {}", address, error));
+
+    println!("API berjalan di {}", address);
+
+    // 6. Jalankan API
+    axum::serve(listener, app).await.expect("Server berhenti");
 }

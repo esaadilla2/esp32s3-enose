@@ -1,1 +1,31 @@
-/target
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Rust build
+/target/
+
+# Local firmware storage and test artifacts
+/firmware/
+*.tmp
+downloaded-test.bin
+dummy-firmware.bin
+oversize-test.bin
+
+# Local database
+dashboard.db
+dashboard.db-shm
+dashboard.db-wal
+
+# Local test artifacts
+/backend/downloaded-test.bin
+/backend/dummy-firmware.bin
+/backend/oversize-test.bin
+/frontend/dummy-firmware.bin
+/frontend/oversize-test.bin
+
+# Local coursework and unrelated archives
+/2042241042_Nabilla Putri Oktaviasari_Review Modul.pdf
+/IOT SMT 5.rar
+/praktikumiotp2/
