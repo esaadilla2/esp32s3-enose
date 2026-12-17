@@ -1496,6 +1496,7 @@ dependencies = [
  "heapless 0.9.3",
  "libm",
  "mbedtls-rs",
+ "nb 1.1.0",
  "noxtls",
  "rand_core 0.10.1",
  "sha2",
