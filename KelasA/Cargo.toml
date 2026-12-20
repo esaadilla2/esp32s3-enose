@@ -1,4 +1,5 @@
 [package]
+default-run = "firmware"
 edition      = "2024"
 name         = "esp32s3-test"
 rust-version = "1.88"

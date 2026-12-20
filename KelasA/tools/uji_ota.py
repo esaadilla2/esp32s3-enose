@@ -89,9 +89,16 @@ def rekam(conn, berkas, selesai, siap):
 
     klien = EventHubConsumerClient.from_connection_string(
         conn, consumer_group="$Default", transport_type=TransportType.AmqpOverWebsocket)
-    threading.Thread(target=lambda: klien.receive(on_event=terima, starting_position="@latest"),
-                     daemon=True).start()
-    siap.set()
+    jumlah = len(klien.get_partition_ids())
+    sudah = []
+
+    def partisi_siap(_ctx):
+        sudah.append(1)
+        if len(sudah) >= jumlah:
+            siap.set()
+
+    threading.Thread(target=lambda: klien.receive(on_event=terima, on_partition_initialize=partisi_siap,
+                                                  starting_position="@latest"), daemon=True).start()
     return klien
 
 
@@ -172,8 +179,13 @@ def main():
     log = AKAR / "hasil" / f"ota_status_T-OTA-{nomor:02d}.log"
     log.write_text("", encoding="utf-8")
     selesai, siap = threading.Event(), threading.Event()
-    klien = rekam(eventhub.split(";IOT_HUB_")[0].strip(), log, selesai, siap)
-    time.sleep(8)
+    eventhub = [b for b in eventhub.replace(";IOT_HUB_", "\n").splitlines() if b.strip()][0].strip()
+    klien = rekam(eventhub, log, selesai, siap)
+    print("Menyambung perekam ke Event Hub...")
+    if not siap.wait(60):
+        sys.exit("Perekam gagal tersambung dalam 60 detik. Cek EVENTHUB_CONN.")
+    time.sleep(5)
+    print("Perekam siap.")
 
     registri = AKAR / "hasil" / "registri_firmware.csv"
     baru = not registri.exists()
@@ -186,7 +198,12 @@ def main():
 
     kampanye_ota(hub, nomor, data, kode)
     print("Menunggu status akhir dari papan (maks 10 menit)...")
-    tuntas = selesai.wait(600)
+    tuntas, batas = False, time.time() + 600
+    try:
+        while time.time() < batas and not tuntas:
+            tuntas = selesai.wait(1)   # pendek, supaya Ctrl+C bisa menyela di Windows
+    except KeyboardInterrupt:
+        print("\nDihentikan dengan Ctrl+C.")
     time.sleep(3)
     klien.close()
     print(f"\n{'SELESAI' if tuntas else 'WAKTU HABIS, status akhir tidak diterima'}. Log: {log}")

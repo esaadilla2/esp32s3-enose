@@ -56,7 +56,7 @@ use esp32s3_test::provisioning::load_credentials;
 use esp32s3_test::tinyml::d1_inferensi::inferensi_d1;
 use esp32s3_test::tinyml::d1_vektor_acuan::{D1_LABEL_ACUAN_INT8, D1_VEKTOR_UJI};
 
-const TENANT: &str = "g01";
+const TENANT: &str = "iot5";
 /// 0 = normal, 1 = gagal uji mandiri, 2 = macet saat boot.
 const FAIL: u8 = match option_env!("FW_FAIL") {
     None => 0,
