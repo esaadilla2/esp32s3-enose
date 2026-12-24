@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+target/
+node_modules/
+dist/
+*.bak
+*.bak_*
+*.db
+*.bin
+backend/*.pdf
+hasil/
+__pycache__/
+*.log
+*.bak*
+*.pdf
+!frontend/.env.production

@@ -396,7 +396,7 @@ button {
 
 .result-meta {
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
+  grid-template-columns: 1fr 1.5fr;
 
   gap: 15px;
 
@@ -722,7 +722,6 @@ tr:hover td {
   display: grid;
   grid-template-columns: 1fr;
 
-  gap: 7px;
 }
 
 .firmware-details > div {
@@ -1402,4 +1401,202 @@ footer {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+}
+
+/* INGESTION HEALTH (D5) */
+.health-section {
+  margin-bottom: 28px;
+  padding: 24px;
+  background: #081522;
+  border: 1px solid #172d46;
+  border-radius: 10px;
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.health-note {
+  margin: 14px 0;
+  color: #8fa3bb;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .health-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* DEVICE LIST (D1) DAN OTA PROGRESS (D4) */
+.health-section .table-container {
+  margin-top: 18px;
+}
+
+.result.danger {
+  color: #f87171;
+  background: #351a1d;
+}
+
+.result.unknown {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+/* GRAFIK INFERENSI (D3) */
+.inference-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+
+.inference-chart-wrap svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+.inference-point {
+  fill: #38bdf8;
+  fill-opacity: 0.55;
+  stroke: #38bdf8;
+  stroke-width: 1;
+}
+
+.upload-progress {
+  height: 10px;
+  margin: 10px 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.upload-progress-bar {
+  width: 0;
+  height: 100%;
+  background: #2563eb;
+  transition: width 0.15s linear;
+}
+
+/* =========================
+   LAPORAN LATEX TERBARU
+========================= */
+
+.latex-status {
+  margin-bottom: 16px;
+
+  color: #9fb2c8;
+  font-size: 11px;
+}
+
+.latex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+
+  margin-bottom: 12px;
+}
+
+.latex-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+  padding: 12px 14px;
+
+  background: #071522;
+
+  border: 1px solid #142f4b;
+  border-radius: 8px;
+}
+
+.latex-item-wide {
+  margin-bottom: 18px;
+}
+
+.latex-label {
+  color: #667b92;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.latex-value {
+  color: #dbe7f5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.latex-item code {
+  color: #8fb4dc;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+
+  word-break: break-all;
+}
+
+.latex-button {
+  display: inline-block;
+
+  padding: 11px 18px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #2563eb;
+
+  color: white;
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+}
+
+.latex-button:hover {
+  background: #3478f0;
+}
+
+.latex-button-ghost {
+  background: transparent;
+
+  border: 1px solid #1f4a78;
+
+  color: #72b5ff;
+}
+
+.latex-button-ghost:hover {
+  background: #0c1e34;
+}
+
+.latex-panel {
+  margin-bottom: 24px;
+}
+
+.firmware-details .ota-send-option {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+
+.firmware-details .ota-send-option input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+#ota-run-status {
+  margin-top: 10px;
+
+  color: #9fb2c8;
+  font-size: 11px;
+  word-break: break-word;
 }
