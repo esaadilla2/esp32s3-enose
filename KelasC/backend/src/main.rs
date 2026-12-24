@@ -2,8 +2,6 @@ mod api;
 mod checkpoint;
 mod cosmos;
 mod iot_hub_consumer;
-mod pdf;
-
 
 use axum::{
     Router,
@@ -77,31 +75,30 @@ async fn main() {
     // 4. API Routes
     let app = Router::new()
         .route("/reports", get(api::get_reports))
-        .route("/stats", get(api::get_stats))
-        .route("/reports/pdf", get(api::generate_pdf))
-        .route("/firmware/upload", post(api::upload_firmware))
-        .route("/ota/firmware/{device_id}/{version}", get(api::download_firmware),)
-        .route("/ota/check/{device_id}/{version}", get(api::check_firmware))
-        .route("/devices/{device_id}/firmware-version", get(api::get_device_firmware_version),)
-       .route("/devices/{device_id}/sensors/latest",get(api::get_sensor_reading),)
-       .route("/devices/{device_id}/sensors/history",get(api::get_sensor_history),);
-    
-
-
-    // Route simulasi hanya tersedia saat development.
-    let app = if cfg!(debug_assertions) {
-        app.route(
-            "/dev/simulate-firmware-status",
-            post(api::simulate_device_firmware_status),
-        )
         .route(
-            "/dev/simulate-sensor-reading",
-            post(api::simulate_sensor_reading),
+            "/reports/latex",
+            get(api::get_latex_report_info).post(api::upload_latex_report),
         )
-    } else {
-        app
-    };
-
+        .route("/reports/latex/latest.pdf", get(api::download_latex_report))
+        .route("/ota/ping", axum::routing::post(api::ota_ping))
+        .route("/ota/start", axum::routing::post(api::ota_start))
+        .route("/ota/run-status", axum::routing::get(api::ota_run_status))
+        .route("/stats", get(api::get_stats))
+        .route("/stats/latency", get(api::get_latency_stats))
+        .route("/stats/inference-distribution", get(api::get_inference_distribution))
+        .route("/stats/ingestion-health", get(api::get_ingestion_health))
+        .route("/stats/ota-campaigns", get(api::get_ota_campaign_stats))
+        .route("/stats/device-availability", get(api::get_device_availability))
+        .route("/firmware/upload", post(api::upload_firmware))
+        .route(
+            "/ota/firmware/{device_id}/{version}",
+            get(api::download_firmware),
+        )
+        .route("/ota/check/{device_id}/{version}", get(api::check_firmware))
+        .route(
+            "/devices/{device_id}/firmware-version",
+            get(api::get_device_firmware_version),
+        );
 
     let app = app
         .layer(cors)

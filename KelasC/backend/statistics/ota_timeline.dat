@@ -1,0 +1,12 @@
+# Timeline OTA per transisi state
+# Sumber: Cosmos DB (ota_status), via /stats/ota-campaigns; dokumen TEST- dikecualikan
+# Dibuat: 2026-12-20T19:26:59Z
+# Kampanye: ota-t01-231720 | perangkat: ESP32-001 | outcome: success
+# Kolom: urutan state offset_detik timestamp_utc
+1 "OFFERED" 0 "2026-12-20T16:17:21Z"
+2 "DOWNLOADING" 0 "2026-12-20T16:17:21Z"
+3 "VERIFYING" 90 "2026-12-20T16:18:51Z"
+4 "READY_TO_BOOT" 91 "2026-12-20T16:18:52Z"
+5 "REBOOTING" 91 "2026-12-20T16:18:52Z"
+6 "SELF_TEST" 108 "2026-12-20T16:19:09Z"
+7 "CONFIRMED" 109 "2026-12-20T16:19:10Z"

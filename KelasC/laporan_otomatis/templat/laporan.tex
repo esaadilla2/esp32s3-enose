@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[indonesian]{babel}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,float,caption,seqsplit}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+
+% Angka hanya dari nilai.tex (hasil bangkitan) atau dari fragmen tex/*.tex.
+\IfFileExists{nilai.tex}{\input{nilai}}{\input{nilai_contoh}}
+
+\newcommand{\gambar}[4]{%
+  \IfFileExists{gbr/#1.pdf}{%
+    \begin{figure}[H]\centering
+      \includegraphics[width=#2\textwidth]{gbr/#1.pdf}
+      \caption{#3}\label{#4}
+    \end{figure}}{%
+    \par\emph{Gambar \texttt{\detokenize{#1}} tidak dibuat karena data belum tersedia pada periode ini.}\par}}
+
+\newcommand{\tabelsisip}[3]{%
+  \begin{table}[H]\centering
+    \caption{#2}\label{#3}
+    \input{tex/#1.tex}
+  \end{table}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Laporan Statistik Otomatis\par}
+  \vspace{4pt}
+  {\large Cloud Platform IoT --- Kelas 5C\par}
+\end{center}
+
+\section*{Metadata Laporan}
+\begin{tabularx}{\textwidth}{@{}p{5.2cm}X@{}}
+\toprule
+Periode data & \periodeAwal{} sampai \periodeAkhir{} \\
+Dibangkitkan pada & \waktuBangkit{} \\
+Versi pembangkit & \versiPembangkit{} \\
+Jumlah perangkat & \jumlahPerangkat{} \\
+Baris masuk perhitungan & \barisDipakai{} \\
+Baris dikecualikan & \barisDikecualikan{} (sintetis dan di luar rentang) \\
+SHA-256 \texttt{stat.json} & \texttt{\footnotesize\seqsplit{\hashStat}} \\
+\bottomrule
+\end{tabularx}
+
+\section{Kesehatan Penerimaan}
+Pada periode ini platform menerima \pesanDiterima{} pesan yang lolos validasi, menolak \pesanDitolak{} pesan, dan membuang \pesanDuplikat{} duplikat; laju penolakan keseluruhan \lajuPenolakan{}\%. Rincian alasan penolakan ada pada Tabel~\ref{tbl:alasantolak}.
+
+\tabelsisip{penerimaan_alasan}{Alasan penolakan muatan (kode baku; teks asli disimpan di \texttt{stat.json}).}{tbl:alasantolak}
+
+Deret waktu per jam hanya ditampilkan bila seluruh dokumen pada periode memiliki waktu terima (\texttt{received\_at}); bila tidak, grafik tidak dibuat.
+
+\gambar{penerimaan_jam}{0.9}{Pesan diterima, ditolak, dan duplikat per jam (UTC). Sumber data: \texttt{hasil/dat/penerimaan\_jam.dat}; skrip: \texttt{gnuplot/penerimaan\_jam.gp}.}{gbr:penerimaanjam}
+
+\section{Ketersediaan Perangkat}
+Waktu kejadian daring dan luring memakai waktu terima platform. Pesan wasiat diterbitkan saat broker mendeteksi putusnya sambungan, sehingga status luring dapat terlambat dari putusnya yang sebenarnya.
+
+\input{tex/ketersediaan.tex}
+
+\gambar{ketersediaan}{0.9}{Proporsi waktu daring per perangkat. Sumber data: \texttt{hasil/dat/ketersediaan.dat}; skrip: \texttt{gnuplot/ketersediaan.gp}.}{gbr:ketersediaan}
+
+\section{Sebaran Hasil Inferensi}
+Hanya hasil inferensi non-sintetis yang dihitung.
+
+\tabelsisip{inferensi_tabel}{Frekuensi setiap label hasil inferensi.}{tbl:inferensi}
+
+\gambar{inferensi}{0.95}{Distribusi label inferensi non-sintetis. Sumber data: \texttt{hasil/dat/inferensi.dat}; skrip: \texttt{gnuplot/inferensi.gp}.}{gbr:inferensi}
+
+\section{Kelatenan Ujung ke Ujung}
+Kelatenan adalah selisih antara waktu terima platform dan penanda waktu perangkat, dihitung hanya untuk baris non-sintetis yang jam perangkatnya tersinkronisasi.
+
+\begin{table}[H]\centering
+\caption{Ringkasan kelatenan ujung ke ujung.}\label{tbl:latensi}
+\begin{tabular}{lr}
+\toprule
+Besaran & Nilai \\
+\midrule
+Jumlah sampel & \latensiN{} \\
+Median (ms) & \latensiMedian{} \\
+Persentil ke-95 (ms) & \latensiPsembilanlima{} \\
+Maksimum (ms) & \latensiMaks{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\gambar{latensi_cdf}{0.8}{Distribusi kumulatif empiris kelatenan ujung ke ujung. Sumber data: \texttt{hasil/dat/latensi\_cdf.dat}; skrip: \texttt{gnuplot/latensi\_cdf.gp}.}{gbr:latensi}
+
+\section{Kampanye OTA}
+Pada periode ini tercatat \kampanyeOta{} kampanye: \kampanyeOtaBerhasil{} berhasil, \kampanyeOtaGagal{} gagal, dan \kampanyeOtaRollback{} rollback.
+
+\tabelsisip{ota_ringkas}{Ringkasan kampanye OTA per perangkat.}{tbl:otaringkas}
+
+\tabelsisip{ota_transisi}{Transisi keadaan OTA berdasarkan waktu perangkat.}{tbl:otatransisi}
+
+\gambar{ota_timeline}{0.95}{Diagram waktu keadaan OTA per kampanye dan perangkat. Keadaan yang berlangsung sangat singkat tidak tampak sebagai batang; nilai tepatnya ada pada Tabel~\ref{tbl:otatransisi}. Sumber data: \texttt{hasil/dat/ota\_timeline.dat}; skrip: \texttt{gnuplot/ota\_timeline.gp}.}{gbr:ota}
+
+\section{Pembandingan Antarperangkat}
+Status pembandingan: \statusAntarperangkat{}.
+
+\input{tex/antarperangkat.tex}
+
+\section{Keterbatasan}
+\begin{itemize}
+  \item Data sintetis (\texttt{synthetic=true}) dikecualikan dari seluruh statistik pada laporan ini.
+  \item Dokumen yang tersimpan sebelum medan \texttt{received\_at} ditambahkan tidak memiliki waktu terima, sehingga tidak masuk perhitungan kelatenan maupun deret waktu per jam.
+  \item Bagian yang datanya belum ada ditulis sebagai tidak tersedia; tidak ada angka yang diisi atau diperkirakan untuk bagian tersebut.
+\end{itemize}
+
+\section{Sumber Angka}
+Setiap angka pada laporan ini berasal dari \texttt{hasil/stat.json} (hash pada halaman metadata) melalui \texttt{nilai.tex} atau fragmen tabel di \texttt{hasil/tex/}. Setiap gambar dibangkitkan GNUPlot dari berkas \texttt{.dat} di \texttt{hasil/dat/} oleh skrip \texttt{.gp} dengan nama yang sama di \texttt{gnuplot/}.
+
+\end{document}

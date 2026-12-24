@@ -1,0 +1,17 @@
+# Distribusi klasifikasi inference (hanya synthetic=false)
+# Sumber: Cosmos DB, container inference_data, via /stats/inference-distribution
+# Dibuat: 2026-12-20T19:04:48Z
+# Perangkat: ESP32-001 | total inference: 1553
+# Kolom: label_idx label jumlah persen device_id
+0 "air" 225 14.49 "ESP32-001"
+1 "ace-0.1" 168 10.82 "ESP32-001"
+2 "ace-0.1-eth-0.1" 76 4.89 "ESP32-001"
+3 "ace-0.1-eth-0.3" 131 8.44 "ESP32-001"
+4 "ace-0.1-eth-1" 70 4.51 "ESP32-001"
+5 "ace-0.3" 187 12.04 "ESP32-001"
+6 "ace-0.3-eth-0.1" 138 8.89 "ESP32-001"
+7 "ace-1" 80 5.15 "ESP32-001"
+8 "ace-1-eth-0.1" 67 4.31 "ESP32-001"
+9 "eth-0.1" 163 10.50 "ESP32-001"
+10 "eth-0.3" 112 7.21 "ESP32-001"
+11 "eth-1" 136 8.76 "ESP32-001"
