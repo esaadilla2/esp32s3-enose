@@ -13,7 +13,7 @@ Sistem IoT terintegrasi untuk **klasifikasi gas** pada himpunan data **D1** (tug
 
 | Dokumen | Tautan |
 |---|---|
-| Laporan akhir gabungan 5A–5C (PDF) | https://drive.google.com/file/d/1f3rZTk-S8Uk-FdOpd-rpGaIbFh-WhTIN/view |
+| Laporan akhir gabungan 5A–5C (PDF) | https://drive.google.com/file/d/1XHMij9UjPDu3yLGl63ZMzFP-1FOCzBja/view |
 | Kontrak Antarmuka 5A–5C v1.0 | https://drive.google.com/file/d/17EmdASx1moEZe3OpmmWZ0UEu8jOVXfHW/view|
 | Laporan progress | https://drive.google.com/file/d/1faPqN9mEQJcEoNNcXS-VtY8iLRyIR7xJ/view |
 | Dashboard (Azure Static Web Apps) | https://orange-mud-073860300.5.azurestaticapps.net |
